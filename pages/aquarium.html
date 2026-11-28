@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon aquarium — Aqualys</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="page-aquarium">
+
+    <!-- ARRIÈRE-PLAN DE L'AQUARIUM -->
+    <div class="fond-aquarium"></div>
+
+    <!-- ESPACE D'ANIMATION DES POISSONS -->
+    <canvas id="aquarium-canvas" aria-hidden="true"></canvas>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+
+        <a href="../index.html" class="logo">
+            <span class="logo-icone">🪷</span>
+            Aqualys
+        </a>
+
+        <nav class="navigation">
+            <a href="../index.html">Accueil</a>
+            <a href="aquarium.html" class="active">Aquarium</a>
+        </nav>
+
+    </header>
+
+    <!-- AQUARIUM -->
+    <main class="aquarium">
+
+        <div class="aquarium-vide">
+
+            <span class="aquarium-icone">🐠</span>
+
+            <h1>Mon aquarium</h1>
+
+            <p>
+                Votre petit monde aquatique vous attend.
+            </p>
+
+            <p class="texte-secondaire">
+                Il est encore vide, mais bientôt,
+                de nombreux poissons pourront y vivre.
+            </p>
+
+            <button type="button" class="bouton-principal" disabled>
+                + Ajouter un poisson
+            </button>
+
+            <span class="information">
+                Fonctionnalité prochainement disponible
+            </span>
+
+        </div>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        <p>© 2026 Aqualys — My Little Aquarium</p>
+    </footer>
+
+</body>
+
+</html>
