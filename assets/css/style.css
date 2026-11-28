@@ -55,60 +55,51 @@ button {
     font-family: inherit;
 }
 
-/* =========================================
-   ARRIÈRES-PLANS
-========================================= */
+/* FOND DU BASSIN JAPONAIS */
 
-.fond-aquatique,
+.fond-aquatique {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-color: #063B50;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 31, 48, 0.15),
+            rgba(2, 31, 48, 0.30)
+        ),
+        url("../images/backgrounds/background-pond.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* FOND DE L'AQUARIUM */
+
 .fond-aquarium {
     position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
-}
 
-.fond-aquatique {
-    background:
-        radial-gradient(
-            ellipse at 30% 20%,
-            rgba(57, 197, 206, 0.30),
-            transparent 50%
-        ),
-        radial-gradient(
-            ellipse at 80% 80%,
-            rgba(8, 127, 140, 0.40),
-            transparent 50%
-        ),
+    background-color: var(--bleu-ocean);
+
+    background-image:
         linear-gradient(
-            135deg,
-            #021F30,
-            #063B50,
-            #087F8C,
-            #021F30
-        );
+            rgba(2, 31, 48, 0.05),
+            rgba(2, 31, 48, 0.15)
+        ),
+        url("../images/backgrounds/background-aquarium.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.fond-aquarium {
-    background: linear-gradient(
-        180deg,
-        #39C5CE 0%,
-        #087F8C 25%,
-        #063B50 65%,
-        #021F30 100%
-    );
-}
-
-/* CANVAS */
-
-#pond-canvas,
-#aquarium-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-}
 
 /* =========================================
    NAVIGATION
