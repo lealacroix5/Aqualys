@@ -1,0 +1,449 @@
+
+/* =========================================
+   AQUALYS - CSS GLOBAL
+========================================= */
+
+/* VARIABLES */
+
+:root {
+    --bleu-nuit: #021F30;
+    --bleu-profond: #063B50;
+    --bleu-ocean: #087F8C;
+    --turquoise: #39C5CE;
+    --vert-nenuphar: #86B96B;
+    --blanc-creme: #FFF4DF;
+    --orange-koi: #EF8747;
+    --rose-lotus: #E9ADC2;
+    --dore: #D4AF37;
+
+    --texte-secondaire: #B5D9DE;
+
+    --police-titre: Georgia, "Times New Roman", serif;
+    --police-texte: Arial, Helvetica, sans-serif;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police-texte);
+    background-color: var(--bleu-nuit);
+    color: var(--blanc-creme);
+    position: relative;
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================================
+   ARRIÈRES-PLANS
+========================================= */
+
+.fond-aquatique,
+.fond-aquarium {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.fond-aquatique {
+    background:
+        radial-gradient(
+            ellipse at 30% 20%,
+            rgba(57, 197, 206, 0.30),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 80%,
+            rgba(8, 127, 140, 0.40),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #021F30,
+            #063B50,
+            #087F8C,
+            #021F30
+        );
+}
+
+.fond-aquarium {
+    background: linear-gradient(
+        180deg,
+        #39C5CE 0%,
+        #087F8C 25%,
+        #063B50 65%,
+        #021F30 100%
+    );
+}
+
+/* CANVAS */
+
+#pond-canvas,
+#aquarium-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+
+    background: rgba(2, 31, 48, 0.45);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(212, 175, 55, 0.20);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--dore);
+    font-family: var(--police-titre);
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.logo-icone {
+    font-size: 30px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navigation a {
+    position: relative;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--dore);
+}
+
+.navigation a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--dore);
+}
+
+/* =========================================
+   PAGE D'ACCUEIL
+========================================= */
+
+.accueil {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.accueil-contenu {
+    width: 100%;
+    max-width: 750px;
+    animation: apparition 1.5s ease;
+}
+
+.accueil-icone {
+    display: block;
+    font-size: 75px;
+    margin-bottom: 25px;
+}
+
+.sur-titre {
+    display: block;
+    color: var(--turquoise);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.accueil h1 {
+    font-family: var(--police-titre);
+    font-size: clamp(70px, 12vw, 130px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1;
+}
+
+.accueil h1 span {
+    color: var(--dore);
+}
+
+.accueil h2 {
+    margin-top: 20px;
+    font-family: var(--police-titre);
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+.separateur {
+    width: 100px;
+    height: 1px;
+    margin: 30px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--dore),
+        transparent
+    );
+}
+
+.accueil p {
+    max-width: 550px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--texte-secondaire);
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+.bouton-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 17px 35px;
+
+    border: 1px solid var(--dore);
+    border-radius: 50px;
+
+    background: rgba(2, 31, 48, 0.60);
+    color: var(--blanc-creme);
+
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+
+    transition:
+        transform 0.3s,
+        background-color 0.3s,
+        box-shadow 0.3s,
+        color 0.3s;
+}
+
+.bouton-principal:not(:disabled):hover {
+    background-color: var(--dore);
+    color: var(--bleu-nuit);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.40);
+}
+
+.bouton-principal:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.accueil-indication,
+.information {
+    display: block;
+    margin-top: 25px;
+    font-size: 12px;
+    color: var(--texte-secondaire);
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   PAGE AQUARIUM
+========================================= */
+
+.aquarium {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.aquarium-vide {
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 30px;
+    text-align: center;
+
+    background: rgba(2, 31, 48, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.20);
+
+    animation: apparition 1.5s ease;
+}
+
+.aquarium-icone {
+    display: block;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.aquarium-vide h1 {
+    font-family: var(--police-titre);
+    font-size: clamp(30px, 6vw, 45px);
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: var(--blanc-creme);
+}
+
+.aquarium-vide p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.aquarium-vide .texte-secondaire {
+    color: var(--texte-secondaire);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   PIED DE PAGE
+========================================= */
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    background: rgba(2, 31, 48, 0.40);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.footer p {
+    color: var(--texte-secondaire);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--turquoise);
+    outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .accueil {
+        padding: 40px 20px;
+    }
+
+    .sur-titre {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .accueil h2 {
+        letter-spacing: 2px;
+    }
+
+    .accueil p {
+        font-size: 15px;
+    }
+
+    .bouton-principal {
+        padding: 15px 25px;
+        font-size: 14px;
+    }
+
+    .aquarium-vide {
+        padding: 35px 20px;
+    }
+}
