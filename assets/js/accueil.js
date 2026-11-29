@@ -1,3 +1,4 @@
+
 /* =========================================
    AQUALYS - ANIMATION DU BASSIN JAPONAIS
 ========================================= */
@@ -15,6 +16,9 @@ let hauteur = window.innerHeight;
 // Liste des poissons
 const poissons = [];
 
+// Création de la surface aquatique
+const eau = new SurfaceEau();
+
 // Position de la souris
 const souris = {
     x: 0,
@@ -22,7 +26,7 @@ const souris = {
     active: false
 };
 
-// Gestion de l'accessibilité
+// Accessibilité
 const mouvementReduit = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
@@ -56,6 +60,9 @@ function redimensionnerCanvas() {
         poisson.y *= hauteur / ancienneHauteur;
 
     });
+
+    // Suppression des anciennes ondulations
+    eau.ondulations = [];
 }
 
 window.addEventListener(
@@ -115,7 +122,6 @@ async function initialiserPoissons() {
 
     ];
 
-    // Chargement des quatre images
     const ressources = await Promise.all(
 
         varietes.map(async variete => ({
@@ -126,7 +132,7 @@ async function initialiserPoissons() {
         }))
     );
 
-    // Nombre de poissons selon la taille de l'écran
+    // Nombre de poissons
     const nombrePoissons = largeur < 600 ? 4 : 8;
 
     const facteurTaille = largeur < 600 ? 0.65 : 1;
@@ -166,7 +172,54 @@ window.addEventListener("pointermove", evenement => {
     souris.y = evenement.clientY;
     souris.active = true;
 
+    // Ne pas créer de vagues sur les menus
+    const element = evenement.target;
+
+    if (
+        element instanceof Element &&
+        element.closest("header, footer, a, button")
+    ) {
+        return;
+    }
+
+    // Ondulations au déplacement
+    if (!mouvementReduit.matches) {
+
+        eau.mouvementSouris(
+            souris.x,
+            souris.y
+        );
+    }
 });
+
+/* =========================================
+   INTERACTION AU CLIC
+========================================= */
+
+window.addEventListener("pointerdown", evenement => {
+
+    const element = evenement.target;
+
+    // Ne pas créer de vagues sur les boutons
+    if (
+        element instanceof Element &&
+        element.closest("header, footer, a, button")
+    ) {
+        return;
+    }
+
+    if (!mouvementReduit.matches) {
+
+        eau.clic(
+            evenement.clientX,
+            evenement.clientY
+        );
+    }
+});
+
+/* =========================================
+   SORTIE DE LA SOURIS
+========================================= */
 
 document.documentElement.addEventListener(
     "pointerleave",
@@ -178,15 +231,18 @@ document.documentElement.addEventListener(
 window.addEventListener("pointerup", evenement => {
 
     if (evenement.pointerType !== "mouse") {
+
         souris.active = false;
     }
 });
 
 window.addEventListener("pointercancel", () => {
+
     souris.active = false;
 });
 
 window.addEventListener("blur", () => {
+
     souris.active = false;
 });
 
@@ -198,33 +254,63 @@ let dernierTemps = 0;
 
 function animer(temps) {
 
-    // Calcul du temps écoulé entre deux images
+    // Calcul du temps entre deux images
     const delta = dernierTemps === 0
         ? 0
-        : Math.min((temps - dernierTemps) / 1000, 0.05);
+        : Math.min(
+            (temps - dernierTemps) / 1000,
+            0.05
+        );
 
     dernierTemps = temps;
 
     // Effacer le canvas
-    ctx.clearRect(0, 0, largeur, hauteur);
+    ctx.clearRect(
+        0,
+        0,
+        largeur,
+        hauteur
+    );
 
-    // Mettre à jour et afficher les poissons
-    poissons.forEach(poisson => {
+    if (!mouvementReduit.matches) {
 
-        if (!mouvementReduit.matches) {
+        // Mise à jour des poissons
+        poissons.forEach(poisson => {
 
-           poisson.update(
+            poisson.update(
                 delta,
                 largeur,
                 hauteur,
                 souris,
                 poissons
             );
-        }
+        });
+
+        // Mise à jour de la surface aquatique
+        eau.update(
+            delta,
+            largeur,
+            hauteur,
+            poissons
+        );
+
+    } else {
+
+        eau.ondulations = [];
+    }
+
+    /* AFFICHAGE DES POISSONS */
+
+    poissons.forEach(poisson => {
 
         poisson.draw(ctx);
 
     });
+
+    /* AFFICHAGE DES ONDULATIONS */
+
+    // Les vagues apparaissent au-dessus des poissons
+    eau.draw(ctx);
 
     // Relancer l'animation
     requestAnimationFrame(animer);
@@ -237,6 +323,10 @@ function animer(temps) {
 initialiserPoissons()
     .then(() => {
 
+        console.log(
+            "La surface aquatique est prête."
+        );
+
         requestAnimationFrame(animer);
 
     })
@@ -246,5 +336,8 @@ initialiserPoissons()
             "Erreur pendant l'initialisation du bassin :",
             erreur
         );
+
+        // L'eau fonctionne même si une image manque
+        requestAnimationFrame(animer);
 
     });
