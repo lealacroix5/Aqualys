@@ -213,11 +213,12 @@ function animer(temps) {
 
         if (!mouvementReduit.matches) {
 
-            poisson.update(
+           poisson.update(
                 delta,
                 largeur,
                 hauteur,
-                souris
+                souris,
+                poissons
             );
         }
 
